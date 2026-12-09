@@ -29,7 +29,7 @@ Every file here was written by `scripts/graph_evidence.py` from the checks it ra
 | Spark SQL twin parity (s42) | s42 | pass | [graph-parity-s42.md](graph-parity-s42.md) | Graph parity OK (similar_to/renewal-v1): 21 tables equal and SIMILAR_TO 80,010 edges identical with the persisted scaler on the same input; reported configurations tie-only; 73.6 s |
 | Feature cohorts (s42) | s42 | pass | [cohorts.md](cohorts.md) | outside the graph contract; 15 leiden cohorts (modularity 0.805592, seed 42, networkx 3.7); 15 louvain cohorts (modularity 0.806498, seed 42, networkx 3.7) |
 | Build and serve benchmark | - | pass | [bench.md](bench.md) | graph_bench: OK (profile s42, build dde502e2a8e1) |
-| Agent eval report | - | not available | [eval.md](eval.md) | No eval report given (--eval-json): run scripts/graph_eval.py on evals/graph_cases.yaml and pass its report. LLM results gate article claims, never merges. |
+| Agent eval report | - | not available | [eval.md](eval.md) | No eval report given (--eval-json): run scripts/graph_eval.py on evals/graph_cases.yaml and pass its report. LLM results gate the claims made in these docs, never merges. |
 | Leakage demo (AUCs) | - | pass | [leakage.md](leakage.md) | The data has no relationships between subscriptions: any lift from a neighbour feature is leakage (self-inclusive, as of today) or noise. Reported, never pinned. |
 | Docker end-to-end run (recorded) | - | pass | [docker-e2e.md](docker-e2e.md) | recorded run; every step exited as expected |
 | Tool catalogue | - | pass | [tool-catalogue.md](tool-catalogue.md) | 14 tools in 4 toolsets |

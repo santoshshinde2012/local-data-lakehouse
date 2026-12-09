@@ -568,7 +568,7 @@ def main(argv: list[str] | None = None) -> int:
                 res.summary = f"eval report {Path(a.eval_json).name} recorded"
             else:
                 absent(res, "No eval report given (--eval-json): run scripts/graph_eval.py on evals/graph_cases.yaml "
-                            "and pass its report. LLM results gate article claims, never merges.",
+                            "and pass its report. LLM results gate the claims made in these docs, never merges.",
                        NOT_AVAILABLE)
             results.append(res)
         leak_json = None

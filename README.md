@@ -2,7 +2,6 @@
 
 **A complete, open-source data lakehouse on your laptop: Apache Iceberg tables, one REST catalog, and the engines you already know, up in about ten seconds.**
 
-[![CI](https://github.com/santoshshinde2012/local-data-lakehouse/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshshinde2012/local-data-lakehouse/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
 [![Docker Compose](https://img.shields.io/badge/docker-compose%20v2-2496ED.svg)](https://docs.docker.com/compose/)
@@ -25,7 +24,6 @@ lets an AI agent explain renewals with dated evidence.
 
 **Who it is for:** data engineers, ML engineers and students who want to learn the lakehouse pattern
 hands-on, test an engine change, or build features the way a production team would, all on one machine.
-It is the companion repo to the article [Stop Reading About Lakehouses. Build One Locally](https://blog.dataengineerthings.org/stop-reading-about-lakehouses-build-one-locally-10e920e3a673) on Data Engineer Things.
 
 > **Teaching stack, not production.** `.env.example` holds sample local-only credentials, Lakekeeper runs
 > without authentication and the service ports listen on all interfaces. Keep it on your own machine.
@@ -239,7 +237,7 @@ Use `RADAR_REF=<branch>` to try a paired radar change. On the radar side, start 
 [README](https://github.com/santoshshinde2012/retention-radar#readme) and
 [data foundation guide](https://github.com/santoshshinde2012/retention-radar/blob/main/docs/data/data-foundation-lakehouse.md).
 
-## Testing and CI
+## Testing
 
 | Tier | Command | Needs | What it proves |
 |---|---|---|---|
@@ -249,9 +247,8 @@ Use `RADAR_REF=<branch>` to try a paired radar change. On the radar side, start 
 | T3 | `make test-t3` | Docker, about 4 GB | Spark pipelines, then the same tables in Spark, Trino, DuckDB, PyIceberg and Polars |
 | graph | `make graph-test` | `.venv-graph` | The graph layer's own suite |
 
-[CI](.github/workflows/ci.yml) runs `t0-unit` (T0, tiny and seed-42 gold, Spark-vs-pandas parity, radar
-consume), `graph` and `t2-light` (T1 + T2) on every pull request, and `t3-full` on pushes to `main` and on
-pull requests labelled `full-stack`.
+GitHub Actions is turned off for this repo, so run the tiers above yourself. `.github/workflows/ci.yml` is kept
+only as an input to the lineage extractor (`docs/graph/lineage.md`); it does not run.
 
 ## Troubleshooting
 

@@ -25,13 +25,12 @@ You need Docker with Compose v2 and [uv](https://docs.astral.sh/uv/). `make help
 | Light-profile smoke | `make test-t2` | yes |
 | Full-profile engine parity | `make test-t3` | yes |
 
-CI runs the same tiers (`t0-unit`, `graph`, `t2-light`, and `t3-full` when the pull request has the
-`full-stack` label). Record what you ran in the pull request body.
+There is no hosted CI, so run the tiers yourself. Record what you ran in the pull request body.
 
 ## File names
 
 One convention for the whole repo, checked by `make docs-check` (`scripts/check_docs.py`), by
-`tests/unit/test_file_naming.py` in T0, and by a CI step in `t0-unit`:
+`tests/unit/test_file_naming.py` in T0:
 
 | Where | Rule | Examples |
 |---|---|---|

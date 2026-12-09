@@ -1105,7 +1105,7 @@ def eval_figure(d: dict) -> Figure:
     title = f"Agent eval: pass^3 by arm ({d.get('model', 'model')})"
     subtitle = "Share of cases answered correctly in all 3 trials"
     caption = ("Share of cases answered correctly in all 3 trials (pass^3). A hollow ring marks a zero. LLM "
-               "results gate article claims, never merges.")
+               "results gate the claims made in these docs, never merges.")
     legend = [LegendItem(a, i) for i, a in enumerate(arms)]
     rows = [[s, a, f"{d['pass3'][a][s][0]}/{d['pass3'][a][s][1]}"] for s in shapes for a in arms if s in d["pass3"][a]]
     alt = "Grouped bars of pass^3 by question shape and arm: " + "; ".join(f"{r[0]} {r[1]} {r[2]}" for r in rows) + "."
