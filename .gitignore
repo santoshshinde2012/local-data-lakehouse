@@ -51,6 +51,6 @@ node_modules/
 *.swp
 *~
 
-# Article drafts stay out of the repo (Medium drafts live outside it)
+# Draft write-ups stay out of the repo
 medium-drafts/
 *.medium.md

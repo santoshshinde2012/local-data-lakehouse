@@ -30,7 +30,7 @@ The latest run of every check, with its command and output: [results/index.md](r
 | Spark SQL twin parity (s42) | s42 | pass | [graph-parity-s42.md](results/graph-parity-s42.md) | Graph parity OK (similar_to/renewal-v1): 21 tables equal and SIMILAR_TO 80,010 edges identical with the persisted scaler on the same input; reported configurations tie-only; 73.6 s |
 | Feature cohorts (s42) | s42 | pass | [cohorts.md](results/cohorts.md) | outside the graph contract; 15 leiden cohorts (modularity 0.805592, seed 42, networkx 3.7); 15 louvain cohorts (modularity 0.806498, seed 42, networkx 3.7) |
 | Build and serve benchmark | - | pass | [bench.md](results/bench.md) | graph_bench: OK (profile s42, build dde502e2a8e1) |
-| Agent eval report | - | not available | [eval.md](results/eval.md) | No eval report given (--eval-json): run scripts/graph_eval.py on evals/graph_cases.yaml and pass its report. LLM results gate article claims, never merges. |
+| Agent eval report | - | not available | [eval.md](results/eval.md) | No eval report given (--eval-json): run scripts/graph_eval.py on evals/graph_cases.yaml and pass its report. LLM results gate the claims made in these docs, never merges. |
 | Leakage demo (AUCs) | - | pass | [leakage.md](results/leakage.md) | The data has no relationships between subscriptions: any lift from a neighbour feature is leakage (self-inclusive, as of today) or noise. Reported, never pinned. |
 | Docker end-to-end run (recorded) | - | pass | [docker-e2e.md](results/docker-e2e.md) | recorded run; every step exited as expected |
 | Tool catalogue | - | pass | [tool-catalogue.md](results/tool-catalogue.md) | 14 tools in 4 toolsets |
@@ -257,7 +257,7 @@ under `evals/replay/`) is not in this checkout. The design:
   in-memory DuckDB, eval-only: is the value in typed tools or in the data?).
 - Code graders only: exact match, set F1 for id lists, numeric tolerance, required caveats ("not a risk
   estimate", n and interval), forbidden claims, the expected toolset, at most 6 tool calls.
-- Gates decide what the article may claim, never what merges: an open model is "supported" at ≥80%
+- Gates decide what these docs may claim, never what merges: an open model is "supported" at ≥80%
   pass^3 on graph and lineage shapes, ≥60% on metric shapes, <2% text tool calls, p95 <10 s, otherwise
   "experimental" with its numbers; the Claude arm needs 100% pass^3 on the 7 honesty cases. The merge
   gate is a deterministic replay of recorded traces.

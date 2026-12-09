@@ -1,5 +1,5 @@
-# Weekly, grouped dependency updates. Each group opens one PR; CI (T0-T2, plus T3 with the
-# "full-stack" label) decides whether it can merge. Versions are documented in docs/reference.md.
+# Weekly, grouped dependency updates. Each group opens one PR; run T0 to T2 (plus T3 for engine
+# bumps) before you merge. Versions are documented in docs/reference.md.
 version: 2
 updates:
   # Python locks: requirements*.in -> requirements*.txt, compiled with `uv pip compile`
@@ -37,15 +37,4 @@ updates:
       timezone: "Asia/Kolkata"
     groups:
       compose-images:
-        patterns: ["*"]
-
-  # Actions used by .github/workflows/ci.yml.
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-      timezone: "Asia/Kolkata"
-    groups:
-      github-actions:
         patterns: ["*"]

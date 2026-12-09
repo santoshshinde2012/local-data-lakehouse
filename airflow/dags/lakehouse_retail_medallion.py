@@ -1,5 +1,5 @@
 """
-Retail medallion DAG — mirrors the article chain:
+Retail medallion DAG — mirrors the medallion chain:
 
     land/smoke >> bronze >> silver >> gold >> query
 

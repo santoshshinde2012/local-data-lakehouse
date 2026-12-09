@@ -8,6 +8,11 @@ Notable changes, newest first. Dates are when the change was verified. Each entr
   use v1.4.4), and the PostgreSQL 19 SQL/PGQ row cites the Beta 4 release notes (revert shipped 2026-09-24).
   Both sources are added to the Sources list.
 
+## Unreleased: GitHub Actions turned off
+
+- GitHub Actions is disabled; the CI badge and Dependabot's github-actions entry are removed. `ci.yml` stays as an
+  input to the lineage extractor only. Article mentions are removed from the README, the DAG docstring and the eval wording.
+
 ## Unreleased: repo structure cleanup
 
 - `config/catalog.md` moved to `docs/catalog.md` and `MIGRATION.md` to `docs/migration.md`.
@@ -15,7 +20,7 @@ Notable changes, newest first. Dates are when the change was verified. Each entr
   and issue and pull-request templates; `.gitignore` gaps filled.
 - The end-to-end architecture diagram is a Mermaid block in `docs/demo/README.md`; the PNG, its `.mmd` source and
   `mermaid-render.json` are removed. `docs/churn-gold-sufficiency.md` is merged into `docs/renewal-features.md`.
-- `.github/dependabot.yml`: weekly grouped updates for the Python locks, Docker images and GitHub Actions.
+- `.github/dependabot.yml`: weekly grouped updates for the Python locks, Docker images.
 - Every step re-run at `59b08b6` on 2026-10-03 (all 27 exited 0): `docs/graph/results/docker-e2e.md` and the
   Airflow screenshots come from that run. `scripts/graph_evidence.py` parses Airflow 3 task-state lines again.
 - `docs/benchmarks.md`: every measured timing in one place (start-up, steps, DAG runs, tests, a Trino query,
