@@ -86,7 +86,7 @@ ldl-postgres         95.49MiB / 7.651GiB   1.97%
 
 ## Airflow 3.3.2 overlay
 
-Exit 0, 31.3 s. The first `make airflow-up` of this run failed after 21.3 s: host port 127.0.0.1:8080 was already taken by a container of another project (`Bind for 127.0.0.1:8080 failed: port is already allocated`). The overlay was removed with `make airflow-down` (1.7 s) and started again with `AIRFLOW_API_PORT=8085`; that start is shown. The Airflow images were already built and its database initialised by the first attempt.
+Exit 0, 31.3 s. The first `make airflow-up` of this run failed after 21.3 s: host port 127.0.0.1:8080 was already taken by a container of another project (`Bind for 127.0.0.1:8080 failed: port is already allocated`). The overlay was removed with `make airflow-down` (1.7 s) and started again with `AIRFLOW_API_PORT=8085`; that start is shown. The Airflow images were already built and its database initialized by the first attempt.
 
 ```text
 $ make airflow-up

@@ -3,7 +3,7 @@
 
 Checks data/export/churn_user_features.csv (train: one row per renewal routed to
 the model, 24 fields + churned) and data/export/hero_inference_record.json (serve:
-today's T-7 record, no label) — the files retention-radar syncs into
+today's T-7 record, no label), the files retention-radar syncs into
 data/external/. Structural problems always fail: columns, nulls, plan tiers,
 binary flags, active-day consistency, label or lake-metadata leakage, and rows
 that belong to dunning or the cancel flow. Schema range breaches are warnings;

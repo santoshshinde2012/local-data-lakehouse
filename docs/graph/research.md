@@ -8,7 +8,7 @@ date-sensitive fact.
 ## Findings that shaped the design
 
 1. **A graph adds explanation, not prediction, on this data.** The generator has no relationship between
-   subscriptions. Neighbour features gave no lift (LR 0.7198 → 0.7198 temporally safe, 0.7197 on a random
+   subscriptions. Neighbor features gave no lift (LR 0.7198 → 0.7198 temporally safe, 0.7197 on a random
    graph; only outcomes from after T-7 lift it to 0.7223). Communities rediscover the generator's
    segments (plan purity 1.0). PageRank on a kNN graph is in-degree in disguise (Spearman 0.90).
 2. **Point-in-time correctness is the real lesson.** Bronze deliberately holds events after each
@@ -77,12 +77,12 @@ date-sensitive fact.
 | OpenLineage as the lineage source | with a JDBC Iceberg catalog it detects no datasets (issue #4677); runs and timing only |
 | igraph, leidenalg | GPL-2.0+ / GPL-3.0+ (copyleft); NetworkX 3.7 (BSD) covers Louvain and Leiden |
 | PageRank, node2vec, GNNs on the kNN graph; a retail order graph (19 orders); City / Plan hubs; contagion claims | gimmicks on this data |
-| llama3.2:3b, phi4:14b, deepseek-r1:1.5b | Llama licence is not OSI; text tool calls (114 / 480); no tool support; no native calls |
+| llama3.2:3b, phi4:14b, deepseek-r1:1.5b | Llama license is not OSI; text tool calls (114 / 480); no tool support; no native calls |
 | Claude Agent SDK, LangGraph + `langchain-mcp-adapters` | bundles the proprietary CLI under commercial terms; the adapters were archived 2026-09-16 |
 | A repo-wide `.claude/settings.json` deny-list | would constrain the user's normal sessions; `graph_ask.sh` is an opt-in allowlist instead |
 | Splink identity resolution across domains | the domains share no key (the hero is churn-only, the retail customer retail-only) |
 
-## Dependencies and licences
+## Dependencies and licenses
 
 The versions in this page are research-time (2026-10-01): Spark 3.5.3, Iceberg 1.6.1, SILO and a JDBC
 catalog. The stack now runs Spark 4.1.3, Iceberg 1.12.0, the Lakekeeper REST catalog and RustFS (SILO is
@@ -91,7 +91,7 @@ The graph's local Spark harness also moved to pyspark 4.1.3 + Iceberg 1.12.0. ps
 every lock; SQLAlchemy remains only in the spark harness lock (PyIceberg's SQLite catalog). Current
 graph pins: ladybug 0.21.2, sqlglot 30.21.0, pydantic-ai-slim 2.53.0.
 
-| Component | Version | Licence | Where |
+| Component | Version | License | Where |
 |---|---|---|---|
 | ladybug (LadybugDB) | 0.21.1 | MIT | core lock |
 | pyarrow | 25.0.1 | Apache-2.0 | core lock |
@@ -123,7 +123,7 @@ which is one reason the hashes are part of the contract.
 1. The data is synthetic, and subscriptions have no relationships to each other. SIMILAR_TO means
    similar features, not connected.
 2. The graph adds no predictive lift ([evaluation.md](evaluation.md#what-the-graph-does-not-add)).
-3. Neighbours are narrative evidence, never a risk estimate.
+3. Neighbors are narrative evidence, never a risk estimate.
 4. Incident exposure shows no reliable effect; the pricing-cut association is planted by the generator.
 5. The point-in-time leak is real and measurable, and the contract keeps it visible.
 6. Gold-rule caveats: `first_renewal_after_pricing_change` reads cuts that took effect after T-7 (495
@@ -147,7 +147,7 @@ Fetched 2026-09-30 unless marked; versions as stated.
 - Kùzu: https://github.com/kuzudb/kuzu · https://github.com/kuzudb/kuzu-mcp-server
 - Neo4j: https://neo4j.com/docs/operations-manual/current/installation/requirements/ ·
   https://github.com/neo4j/mcp
-- Source-available licences: https://github.com/memgraph/memgraph/blob/master/LICENSE ·
+- Source-available licenses: https://github.com/memgraph/memgraph/blob/master/LICENSE ·
   https://raw.githubusercontent.com/FalkorDB/FalkorDB/master/LICENSE.txt
 - DuckPGQ: https://github.com/cwida/duckpgq-extension · DuckDB release calendar:
   https://duckdb.org/release_calendar · DuckDB graph-queries guide (fetched 2026-10-05):

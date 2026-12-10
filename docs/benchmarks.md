@@ -40,7 +40,7 @@ Wall-clock time of the `make` target until every container is healthy.
 | `make airflow-demo` (two DAGs) | 270.3 s | 279.7 s |
 | `lakehouse_graph` DAG, trigger to done | 240.3 s | 141.8 s |
 
-Source: `steps.txt` of each run (exit code, seconds, finish time per step), summarised in
+Source: `steps.txt` of each run (exit code, seconds, finish time per step), summarized in
 [RESULTS.md](../RESULTS.md#end-to-end-steps) and [docker-e2e.md](graph/results/docker-e2e.md).
 
 ### Airflow DAG runs (run B)

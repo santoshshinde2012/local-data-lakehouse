@@ -1,4 +1,4 @@
--- Gold metrics — matches jobs/04_publish_gold.py
+-- Gold metrics, matches jobs/04_publish_gold.py
 
 CREATE NAMESPACE IF NOT EXISTS lakehouse.gold;
 

@@ -27,7 +27,7 @@ may claim. Facts on this page were measured on macOS arm64 with the s42 build; t
 | `lakehouse-lineage` | lineage | `lineage_trace`, `lineage_pit`, `lineage_guards`, `lineage_unused` | how the pipeline code derives, windows and checks columns ([lineage.md](lineage.md)) |
 | `lakehouse-cohorts` | cohorts | `cohort_summary`, `cohort_list` | feature cohorts (needs `cohorts.parquet`; outside the graph contract) |
 
-The full catalogue, with every argument, type, range and default, is generated from the registry
+The full catalog, with every argument, type, range and default, is generated from the registry
 (`lakehouse_graph.tools.TOOLSETS`): [results/tool-catalogue.md](results/tool-catalogue.md). In short:
 
 | Tool | Returns |
@@ -93,8 +93,8 @@ own verdict: `strict_pass`, `pass`, `fail`, `stale` or `absent`. An Iceberg-sour
 - `user_name` appears only in `graph_find` and in the named renewal's own evidence. City is never
   loaded. Lists of other renewals carry ids only.
 - Text that reads like an instruction to an agent is kept as data (it is a value from the source
-  system) and flagged by its path in a caveat. Sanitising is not an injection defence on its own; the
-  defence is the note, the read-only surface and the sandbox.
+  system) and flagged by its path in a caveat. Sanitising is not an injection defense on its own; the
+  defense is the note, the read-only surface and the sandbox.
 - Cells with fewer than 5 renewals are suppressed (null), and so is any published cell that would give
   one back by subtraction (complementary suppression over the margins the answer publishes). Limit: this
   does not stop differencing across overlapping `limit_hits_14d` ranges in separate calls.
@@ -265,7 +265,7 @@ a confused or over-eager model; a malicious or mistaken edit to repo code that t
 | server refuses builds it cannot vouch for | `tests/graph/test_mcp_server.py` |
 | macOS sandbox: writes, sensitive reads, network, fork / exec denied while tools answer | `tests/graph/test_sandbox.py`, `scripts/graph_sandbox_check.py` ([results/sandbox-check.md](results/sandbox-check.md)) |
 | launcher fails closed (no sandbox-exec, unknown argument, build outside GRAPH_ROOT) | `tests/graph/test_launchers.py` |
-| graph_ask.sh allowlist and fail-closed behaviour | `tests/graph/test_launchers.py` |
+| graph_ask.sh allowlist and fail-closed behavior | `tests/graph/test_launchers.py` |
 | HTML views escape data (a hostile `user_name` stays text) | `tests/graph/test_viz.py` |
 
 **What `read_only` does not protect.** Opening Ladybug read-only only blocks graph mutations. The engine

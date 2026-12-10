@@ -4,7 +4,7 @@ Used by `src/lakehouse_graph/viz.py` (the standalone evidence / lineage HTML vie
 is fetched at runtime: `viz.load_vendored()` reads the file and refuses it unless its sha256 is
 the pinned one, and every generated HTML inlines it, so the page opens offline.
 
-| File | What | Licence |
+| File | What | License |
 |---|---|---|
 | `cytoscape.min.js` | `dist/cytoscape.min.js` from npm `cytoscape@3.34.3`, unmodified | MIT (notice inside the file and in `cytoscape.LICENSE`) |
 | `cytoscape.LICENSE` | `LICENSE` from the same npm tarball, unmodified | MIT, (c) 2016-2026 The Cytoscape Consortium |

@@ -24,7 +24,7 @@ Ten node types and eleven dated edges. Arrows leave the source: Subscription to 
 
 ## Engine
 
-Ten options, four questions, one engine left. Licence, then embedded in Python, then usable on this stack today, then millisecond queries. GraphFrames stays for batch. LadybugDB 0.21.2 is what remains.
+Ten options, four questions, one engine left. License, then embedded in Python, then usable on this stack today, then millisecond queries. GraphFrames stays for batch. LadybugDB 0.21.2 is what remains.
 
 ![Engine: four gates to LadybugDB](figures/engine.png)
 

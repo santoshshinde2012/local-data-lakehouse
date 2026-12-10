@@ -25,7 +25,7 @@ Start-up is the `make` step's wall time to healthy (`docker compose up --wait`),
 | full + trino (+ Trino 483) | in `make test-t3` | 1,494 MiB after `make test-t3` (Trino 909 MiB) |
 | Airflow 3.3.2 overlay | 31.3 s ¹ | Airflow services 860 MiB; whole stack 2,427 MiB 20 s after start, 2,484 MiB after the three DAG runs |
 
-¹ The first `make airflow-up` failed after 21.3 s because host port 8080 was taken by another project's container. The overlay was removed (`make airflow-down`) and started with `AIRFLOW_API_PORT=8085`; the time shown is that second start (its database was already initialised). This run also fixed `pipelines/airflow_wait.sh` to read the port from `.env`, as Compose does.
+¹ The first `make airflow-up` failed after 21.3 s because host port 8080 was taken by another project's container. The overlay was removed (`make airflow-down`) and started with `AIRFLOW_API_PORT=8085`; the time shown is that second start (its database was already initialized). This run also fixed `pipelines/airflow_wait.sh` to read the port from `.env`, as Compose does.
 
 SILO (`STORE=silo`) was not part of this run.
 

@@ -128,7 +128,7 @@ Every event-derived edge carries its `event_date`.
 | SIMILAR_TO | Renewal → Renewal | rank, d2, d2_q, dist, mutual, spec_version | 80,010 | 1,182 |
 | **Total** | | | **130,366** | **1,949** |
 
-Not materialised, on purpose: daily usage (176,217 rows; the gold aggregates are kept instead), the
+Not materialized, on purpose: daily usage (176,217 rows; the gold aggregates are kept instead), the
 42,605 history invoices, City / Route / Outcome as nodes (they would be hubs of up to 6,839 edges),
 SAME_PLAN and SAME_CITY edges. Plan is a lookup dimension: no tool traverses *through* it between
 renewals.
@@ -222,9 +222,9 @@ erDiagram
 
 ## SIMILAR_TO (`similar_to/renewal-v1`)
 
-- **Sources**: all renewals, so the hero, dunning and cancel-flow renewals get neighbours.
+- **Sources**: all renewals, so the hero, dunning and cancel-flow renewals get neighbors.
   **Candidates**: route `model` only (7,387 at seed 42): cancel-flow features show post-decision
-  behaviour, dunning is payment failure, and score_today / pending have no label.
+  behavior, dunning is payment failure, and score_today / pending have no label.
 - **Block**: plan_tier. **Features**: 20 in fixed gold order (the 21 numeric features minus
   `agent_requests_28d`, a near-duplicate of `allowance_used_pct` with r 0.975 to 0.989). Excluded: city,
   the label, route, dates and ids.
@@ -288,7 +288,7 @@ happens without the bound.
    and the tools check counts them exactly.
 4. **SIMILAR_TO is an "as of today" structure.** `outcome_visibility="auto"` resolves to `today` only
    for a current renewal (route `score_today` or `pending`) and to `source_as_of` otherwise: a historical
-   source sees only neighbour outcomes observed on or before its own as_of; the rest are
+   source sees only neighbor outcomes observed on or before its own as_of; the rest are
    `not_yet_observed`. An explicit `today` on a historical source is a validation error.
 5. **Gold-rule quirks are documented, not changed**: `renewals_completed` counts invoices before
    renewal_date (0 rows fall in `(as_of, renewal_date)` at seed 42); `route` depends on the data end date,
@@ -312,7 +312,7 @@ Renewals (of 8,001) whose feature, recomputed from graph edges, differs from gol
 <!-- graph-evidence:end figure:naive-vs-pit -->
 
 The leak lint in `src/lakehouse_graph/queries.py` enforces these rules on every tool template (named
-properties only, every source event bound by the named renewal's as_of, neighbour outcomes only under the
+properties only, every source event bound by the named renewal's as_of, neighbor outcomes only under the
 visibility rule, no second renewal pinned by a parameter, literal, selection, hub or value, the calendar
 cut at as_of, population templates returning cohort aggregates only), and the 17 tool templates are an
 allowlist of vetted fingerprints: a new or edited template fails the lint until it is vetted. The lint
