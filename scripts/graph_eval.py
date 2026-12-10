@@ -31,8 +31,8 @@ latency, tokens. Episodes that timed out, could not start a server, hit a model 
 silently truncated are the INVALID class: counted as failures in pass rates and reported separately.
 
 Model gate (PLAN 8.6, arm R): graph-shaped >= 80% pass^k, metric >= 60%, lineage >= 80%, text tool calls in < 2% of
-episodes, p95 latency < 10 s; a model that misses any is "experimental". LLM results gate article claims, never
-merges. With fewer than 3 trials the verdict is labelled a smoke result (pass^k with k < 3).
+episodes, p95 latency < 10 s; a model that misses any is "experimental". A model verdict is a report only, never a
+gate on merges. With fewer than 3 trials the verdict is labeled a smoke result (pass^k with k < 3).
 
 Preflight (PLAN 10.2, ``run`` and ``preflight``): refuses when ``docker info`` succeeds, memory pressure is critical,
 free swap is under 1 GiB, Ollama is unreachable, the model is missing or generation is under 20 tok/s.

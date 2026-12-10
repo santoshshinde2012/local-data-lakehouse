@@ -2,7 +2,7 @@
 
 **A complete, open-source data lakehouse on your laptop: Apache Iceberg tables, one REST catalog, and the engines you already know, up in about ten seconds.**
 
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
 [![Docker Compose](https://img.shields.io/badge/docker-compose%20v2-2496ED.svg)](https://docs.docker.com/compose/)
 [![Buy Me a Coffee](https://img.shields.io/badge/buymeacoffee-black?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/santoshshin)
@@ -268,6 +268,6 @@ More: [docs/troubleshooting.md](docs/troubleshooting.md).
 Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers set-up, the test tiers, the
 file-naming convention (`make docs-check`) and the diagram rules.
 
-## Licence
+## License
 
 MIT © Santosh Shinde. See [LICENSE](LICENSE).

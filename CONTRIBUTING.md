@@ -57,6 +57,6 @@ and `.mmd` file in T0.
 Numbers in [RESULTS.md](RESULTS.md) and `docs/demo/*.excerpt.md` come from real runs. When you re-run
 a step, replace the excerpt and the table row together and note the date and commit.
 
-## Licence
+## License
 
-By contributing you agree that your work is released under the [MIT licence](LICENSE).
+By contributing you agree that your work is released under the [MIT license](LICENSE).

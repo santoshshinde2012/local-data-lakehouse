@@ -1,4 +1,4 @@
--- Bronze DDL (Iceberg) — matches jobs/02_ingest_bronze.py
+-- Bronze DDL (Iceberg), matches jobs/02_ingest_bronze.py
 -- Catalog: lakehouse (spark.sql.defaultCatalog)
 
 CREATE NAMESPACE IF NOT EXISTS lakehouse.bronze;

@@ -84,7 +84,7 @@ flowchart LR
   style OSS stroke-dasharray:5 5
 ```
 
-Dashed borders mark optional (Docker) or experimental (the local-model agent) parts; colours follow the [diagram palette](../diagrams.md). There is no chat UI.
+Dashed borders mark optional (Docker) or experimental (the local-model agent) parts; colors follow the [diagram palette](../diagrams.md). There is no chat UI.
 
 ## Quickstart (no Docker)
 
@@ -113,7 +113,7 @@ Then start Claude Code in the repo root and approve the project servers in `.mcp
 | [lakehouse-twin.md](lakehouse-twin.md) | Spark + Iceberg twin with tags, PyIceberg safety, Docker overlay, Airflow DAG, parity, the export fix, the gold rounding finding |
 | [evaluation.md](evaluation.md) | what the graph shows (charts), what it does not add, the agent eval design |
 | [operations.md](operations.md) | Make targets, RAM and modes, housekeeping, goldens, upgrades, troubleshooting, Docker cleanup |
-| [research.md](research.md) | findings, decisions, rejected options, licences, honesty notes, sources |
+| [research.md](research.md) | findings, decisions, rejected options, licenses, honesty notes, sources |
 | [results/index.md](results/index.md) | the latest output of every check, with provenance headers |
 | [../demo/graph-e2e.excerpt.md](../demo/graph-e2e.excerpt.md) | a verified run, from `graph-sample` to tool calls |
 

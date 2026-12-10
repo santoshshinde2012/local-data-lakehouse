@@ -1,4 +1,4 @@
--- Silver transforms — matches jobs/03_transform_silver.py
+-- Silver transforms, matches jobs/03_transform_silver.py
 
 CREATE NAMESPACE IF NOT EXISTS lakehouse.silver;
 

@@ -31,9 +31,9 @@ The latest run of every check, with its command and output: [results/index.md](r
 | Feature cohorts (s42) | s42 | pass | [cohorts.md](results/cohorts.md) | outside the graph contract; 15 leiden cohorts (modularity 0.805592, seed 42, networkx 3.7); 15 louvain cohorts (modularity 0.806498, seed 42, networkx 3.7) |
 | Build and serve benchmark | - | pass | [bench.md](results/bench.md) | graph_bench: OK (profile s42, build dde502e2a8e1) |
 | Agent eval report | - | not available | [eval.md](results/eval.md) | No eval report given (--eval-json): run scripts/graph_eval.py on evals/graph_cases.yaml and pass its report. LLM results gate the claims made in these docs, never merges. |
-| Leakage demo (AUCs) | - | pass | [leakage.md](results/leakage.md) | The data has no relationships between subscriptions: any lift from a neighbour feature is leakage (self-inclusive, as of today) or noise. Reported, never pinned. |
+| Leakage demo (AUCs) | - | pass | [leakage.md](results/leakage.md) | The data has no relationships between subscriptions: any lift from a neighbor feature is leakage (self-inclusive, as of today) or noise. Reported, never pinned. |
 | Docker end-to-end run (recorded) | - | pass | [docker-e2e.md](results/docker-e2e.md) | recorded run; every step exited as expected |
-| Tool catalogue | - | pass | [tool-catalogue.md](results/tool-catalogue.md) | 14 tools in 4 toolsets |
+| Tool catalog | - | pass | [tool-catalogue.md](results/tool-catalogue.md) | 14 tools in 4 toolsets |
 <!-- graph-evidence:end results:checks -->
 
 ## One renewal at T-7
@@ -65,7 +65,7 @@ then, and nothing after it:
 <!-- graph-evidence:end figure:santosh-timeline -->
 
 `graph_similar_renewals` shows the ten closest past renewals of the same plan in feature space, with
-their outcomes. For a current renewal like his every neighbour outcome is visible; a historical source
+their outcomes. For a current renewal like his every neighbor outcome is visible; a historical source
 would only see outcomes observed by its own as_of.
 
 <!-- graph-evidence:begin figure:santosh-neighbours -->
@@ -74,7 +74,7 @@ would only see outcomes observed by its own as_of.
   <img src="img/santosh-neighbours-light.svg" alt="Radial graph: sub_santosh at the centre and its 10 nearest renewals by SIMILAR_TO rank. rank 1 sub_07200:2026-08-17 distance 2.258 voluntary_lapse; rank 2 sub_06614:2026-08-21 distance 2.365 renewed; rank 3 sub_01541:2026-08-16 distance 2.370 renewed; rank 4 sub_04760:2026-09-09 distance 2.510 renewed; rank 5 sub_01355:2026-09-05 distance 2.570 voluntary_lapse; rank 6 sub_05564:2026-08-20 distance 2.693 renewed; rank 7 sub_01475:2026-08-19 distance 2.713 renewed; rank 8 sub_04856:2026-08-22 distance 2.715 renewed; rank 9 sub_01888:2026-08-23 distance 2.740 renewed; rank 10 sub_00228:2026-08-03 distance 2.777 renewed. 2 of 10 lapsed." width="760">
 </picture>
 
-2 of 10 lapsed (Wilson 95% 0.057-0.510); outcomes visible today (a current renewal). Edges are labelled by rank; distance from the centre is the SIMILAR_TO distance (feature space, same plan; the rings start above 0). Narrative evidence, not a risk estimate.
+2 of 10 lapsed (Wilson 95% 0.057-0.510); outcomes visible today (a current renewal). Edges are labeled by rank; distance from the center is the SIMILAR_TO distance (feature space, same plan; the rings start above 0). Narrative evidence, not a risk estimate.
 
 | rank | renewal | dist | d2_q | outcome |
 |---:|---|---:|---:|---|
@@ -160,7 +160,7 @@ renewals with 39 lapses (16.4%); its order carries no information (the reverse o
 ## Feature cohorts
 
 Louvain and Leiden (NetworkX 3.7, seed 42, resolution 1.0) over the undirected SIMILAR_TO graph of the
-7,387 model renewals, weight `1 / (1 + dist)`; the 614 other renewals take their rank-1 neighbour's
+7,387 model renewals, weight `1 / (1 + dist)`; the 614 other renewals take their rank-1 neighbor's
 cohort. Cohorts sit outside the graph contract ([results/cohorts.md](results/cohorts.md)).
 
 <!-- graph-evidence:begin figure:cohort-lapse-rates -->
@@ -210,13 +210,13 @@ No predictive lift is claimed. These figures come from the planning analysis on 
 | Model | AUC |
 |---|---:|
 | logistic regression on the gold features (baseline) | 0.7198 |
-| + neighbour lapse rate, temporally safe (outcomes observed by each source's as_of) | 0.7198 |
+| + neighbor lapse rate, temporally safe (outcomes observed by each source's as_of) | 0.7198 |
 | + the same rate over a random graph | 0.7197 |
-| + neighbour lapse rate as of today (outcomes after T-7 leak in) | 0.7223 |
-| gradient boosting without / with the neighbour rate | 0.7209 / 0.7203 |
+| + neighbor lapse rate as of today (outcomes after T-7 leak in) | 0.7223 |
+| gradient boosting without / with the neighbor rate | 0.7209 / 0.7203 |
 
-The small gain only appears when neighbour outcomes from after T-7 are allowed. That is the lesson the
-leakage demo makes visible: on a dataset with **zero** network effect, a self-inclusive neighbour rate
+The small gain only appears when neighbor outcomes from after T-7 are allowed. That is the lesson the
+leakage demo makes visible: on a dataset with **zero** network effect, a self-inclusive neighbor rate
 reaches a single-feature AUC of 0.8525 (logistic regression 0.8655), the as-of-today rate 0.6158, and the
 temporally safe rate 0.5487.
 
@@ -226,15 +226,15 @@ temporally safe rate 0.5487.
   <img src="img/leakage-aucs-light.svg" alt="Dot chart of AUCs: gold features only (no neighbour feature) single feature -, LR 0.7199; self-inclusive neighbour rate (own label counted) single feature 0.8525, LR 0.8649; neighbour rate as of today (outcomes after T-7 leak in) single feature 0.6158, LR 0.7212; temporally safe neighbour rate (outcomes known by each as_of) single feature 0.5487, LR 0.7208; random same-plan neighbours (control) single feature 0.4794, LR 0.7196." width="760">
 </picture>
 
-A dataset with zero network effect. A self-inclusive or as-of-today neighbour rate looks predictive; the temporally safe one does not. 0.5 is chance.
+A dataset with zero network effect. A self-inclusive or as-of-today neighbor rate looks predictive; the temporally safe one does not. 0.5 is chance.
 
 | variant | single-feature AUC | LR AUC |
 |---|---:|---:|
-| gold features only (no neighbour feature) | - | 0.7199 |
-| self-inclusive neighbour rate (own label counted) | 0.8525 | 0.8649 |
-| neighbour rate as of today (outcomes after T-7 leak in) | 0.6158 | 0.7212 |
-| temporally safe neighbour rate (outcomes known by each as_of) | 0.5487 | 0.7208 |
-| random same-plan neighbours (control) | 0.4794 | 0.7196 |
+| gold features only (no neighbor feature) | - | 0.7199 |
+| self-inclusive neighbor rate (own label counted) | 0.8525 | 0.8649 |
+| neighbor rate as of today (outcomes after T-7 leak in) | 0.6158 | 0.7212 |
+| temporally safe neighbor rate (outcomes known by each as_of) | 0.5487 | 0.7208 |
+| random same-plan neighbors (control) | 0.4794 | 0.7196 |
 
 <sub>Source: leakage.json (leakage demo report).</sub>
 <!-- graph-evidence:end figure:leakage-aucs -->

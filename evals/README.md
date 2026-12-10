@@ -13,7 +13,7 @@ No case stores an answer. A case names oracle references, evaluated on the build
 
 | field | meaning |
 |---|---|
-| `bind` | placeholders for the question and the arguments (`$name`): e.g. the hero's rank-1 neighbour, the September pricing change, a historical renewal with hidden neighbour outcomes |
+| `bind` | placeholders for the question and the arguments (`$name`): e.g. the hero's rank-1 neighbor, the September pricing change, a historical renewal with hidden neighbor outcomes |
 | `oracle` | `{fn, args}`: the reference answer, a dict of named values computed from the build's Parquet by `scripts/graph_eval.py`'s oracle registry (`lakehouse_graph.oracle`, `lakehouse_graph.lineage.oracle`, `spec.FEATURE_CARDS`), never by the tools under test |
 | `checks` | code graders over the final answer: `exact`, `numeric` (`tol`, default 0.001; rates may be written as %), `set_f1` (`min`, default 1.0; ids, names or column refs), `affirm` (yes / no), `date`, `caveat` (preset or regex), `forbidden` (preset or regex; claims are checked per sentence, a negated sentence or a question passes) |
 | `toolsets` | the toolsets an answer may use; `refuse` means no tool is needed. Also the router's correct routes (arm R) |
@@ -23,7 +23,7 @@ No case stores an answer. A case names oracle references, evaluated on the build
 `python scripts/graph_eval.py cases --seeds 42,7 --show` materialises the cases and REJECTS a case on a seed when
 its answer has a tie at the boundary (the top-10 cut, an argmax, the nearest lapse, a name shared by two customers),
 when the reference is empty or would be suppressed by the tools (a cell under 5), or when the question text contains
-an expected value. A rejection is reported in the eval report, never dropped silently. At seed 42 all 40 materialise.
+an expected value. A rejection is reported in the eval report, never dropped silently. At seed 42 all 40 materialize.
 
 The severity-mismatch question of PLAN 9.2 needs the radar contract (the full lineage profile with `RADAR_DIR`);
 on the core profile `lin-06` asks for the severity of the export range check instead.

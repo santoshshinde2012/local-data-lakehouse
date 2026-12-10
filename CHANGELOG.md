@@ -11,7 +11,7 @@ Notable changes, newest first. Dates are when the change was verified. Each entr
 ## Unreleased: GitHub Actions turned off
 
 - GitHub Actions is disabled; the CI badge and Dependabot's github-actions entry are removed. `ci.yml` stays as an
-  input to the lineage extractor only. Article mentions are removed from the README, the DAG docstring and the eval wording.
+  input to the lineage extractor only.
 
 ## Unreleased: repo structure cleanup
 
